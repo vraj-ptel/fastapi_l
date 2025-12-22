@@ -1,0 +1,49 @@
+# Byte-code files
+*.pyc
+__pycache__/
+
+# IDE/Editor files and directories
+.idea/
+.vscode/
+.env
+.venv/
+venv/
+env/
+# virtualenv
+# .virtualenvs/
+# lib/
+# include/
+# bin/
+# share/
+
+# FastAPI and Uvicorn specific
+# uvicorn.log
+# app.log
+# logs/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Dependency management
+# Pip
+pip-log.txt
+pip-delete-this-line.txt
+
+# Databases
+*.sqlite
+*.sqlite3
+
+# Uploaded Media
+# media/
+
+# Documentation
+# docs/_build/
+
+# Testing
+# .coverage
+# htmlcov/
+
+# Environment variables
+# .env
+# .flaskenv
