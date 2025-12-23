@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status, Depends, Security
+from fastapi import APIRouter, HTTPException, status, Depends, Security,Request
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -49,7 +49,7 @@ async def get_current_user(
 
 
 @app.post("/login")
-async def login(user:RegisterUser,session: AsyncSession = Depends(get_async_session)):
+async def login(user:RegisterUser,request:Request,session: AsyncSession = Depends(get_async_session)):
     result=await session.execute(select(User).where(User.email == user.email))
     db_user=result.scalar_one_or_none()
     if db_user is None:

@@ -1,4 +1,4 @@
-from sqlalchemy import Column,String,ForeignKey,DateTime
+from sqlalchemy import Column,String,ForeignKey,DateTime,Integer
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.ext.asyncio import create_async_engine,async_sessionmaker
@@ -8,7 +8,9 @@ from sqlalchemy.orm import relationship,DeclarativeBase,sessionmaker
 import uuid
 import datetime
 
-DATABASE_URL = "sqlite+aiosqlite:///./test.db"
+# DATABASE_URL = "sqlite+aiosqlite:///./test.db"
+DATABASE_URL = 'postgresql+asyncpg://postgres:password@localhost:5432/mydb'
+SYNC_DATABSE_URL="postgresql://postgres:password@localhost:5432/mydb"
 class Base(DeclarativeBase):
     pass
 
@@ -16,7 +18,10 @@ class Base(DeclarativeBase):
 async_engine=create_async_engine(DATABASE_URL,echo=True)
 async_session=async_sessionmaker(async_engine,expire_on_commit=False)
 
-sync_engine=create_engine(DATABASE_URL,echo=True)
+sync_engine = create_engine(
+    DATABASE_URL,
+    connect_args={"check_same_thread": False}
+)
 
 class User(Base):
     __tablename__='users'
@@ -56,6 +61,8 @@ class Profile(Base):
     __tablename__='profile'
     id=Column(UUID(as_uuid=True),primary_key=True,default=uuid.uuid4)
     bio=Column(String(500))
+    age=Column(Integer(),nullable=True)
+    website=Column(String(250),nullable=True)
     
     user_id=Column(UUID(as_uuid=True),ForeignKey('users.id'),nullable=False,index=True)
     user=relationship('User',back_populates='profile')
