@@ -7,6 +7,9 @@ REDIS_URL=os.getenv('REDIS_URL')
 BROKER_URL=os.getenv('BROKER_URL')
 celery = Celery('tasks', broker=BROKER_URL, backend=REDIS_URL)
 
+celery.conf.beat_schedule={
+    ' '
+}
 
 celery.conf.update(
     task_serializer="json",
